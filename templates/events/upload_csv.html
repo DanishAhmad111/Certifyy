@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}Upload CSV - {{ event.name }} - CertifyHub{% endblock %}
+
+{% block content %}
+<div class="container my-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h4><i class="fas fa-upload"></i> Upload Participants CSV</h4>
+                    <p class="mb-0 text-muted">Event: {{ event.name }}</p>
+                </div>
+                <div class="card-body">
+                    <!-- Instructions -->
+                    <div class="alert alert-info">
+                        <h6><i class="fas fa-info-circle"></i> CSV Format Requirements:</h6>
+                        <ul class="mb-0">
+                            <li>Required columns: <strong>name</strong> and <strong>email</strong></li>
+                            <li>Column names are case-insensitive</li>
+                            <li>Each participant must have a valid email address</li>
+                            <li>Duplicate emails will be automatically removed</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Sample CSV Download -->
+                    <div class="mb-3">
+                        <a href="{{ url_for('download_sample_csv') }}" class="btn btn-outline-secondary">
+                            <i class="fas fa-download"></i> Download Sample CSV
+                        </a>
+                    </div>
+                    
+                    <!-- Upload Form -->
+                    <form method="POST" enctype="multipart/form-data">
+                        {{ form.hidden_tag() }}
+                        
+                        <div class="mb-3">
+                            {{ form.csv_file.label(class="form-label") }}
+                            {{ form.csv_file(class="form-control") }}
+                            {% if form.csv_file.errors %}
+                                <div class="text-danger small">
+                                    {% for error in form.csv_file.errors %}
+                                        <div>{{ error }}</div>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                            <div class="form-text">Select a CSV file containing participant names and email addresses</div>
+                        </div>
+                        
+                        <div class="d-flex justify-content-between">
+                            <a href="{{ url_for('event_detail', event_id=event.id) }}" class="btn btn-secondary">
+                                <i class="fas fa-arrow-left"></i> Back to Event
+                            </a>
+                            {{ form.submit(class="btn btn-primary") }}
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- CSV Format Example -->
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h6><i class="fas fa-table"></i> CSV Format Example</h6>
+                </div>
+                <div class="card-body">
+                    <pre class="bg-light p-3 rounded"><code>name,email
+John Doe,john.doe@example.com
+Jane Smith,jane.smith@example.com
+Alice Johnson,alice.johnson@example.com
+Bob Wilson,bob.wilson@example.com</code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

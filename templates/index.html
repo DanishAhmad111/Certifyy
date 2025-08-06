@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+
+{% block title %}CertifyHub - Digital Certificate Platform{% endblock %}
+
+{% block content %}
+<div class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="display-4 fw-bold mb-4">CertifyHub</h1>
+                <p class="lead mb-4">Professional digital certificate generation and validation platform for events, courses, and achievements.</p>
+                <div class="d-grid gap-2 d-md-flex justify-content-md-start">
+                    {% if current_user.is_authenticated %}
+                        <a href="{{ url_for('dashboard') }}" class="btn btn-light btn-lg px-4 me-md-2">
+                            <i class="fas fa-tachometer-alt"></i> Dashboard
+                        </a>
+                    {% else %}
+                        <a href="{{ url_for('register') }}" class="btn btn-light btn-lg px-4 me-md-2">
+                            <i class="fas fa-user-plus"></i> Get Started
+                        </a>
+                        <a href="{{ url_for('login') }}" class="btn btn-outline-light btn-lg px-4">
+                            <i class="fas fa-sign-in-alt"></i> Login
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="text-center">
+                    <i class="fas fa-certificate" style="font-size: 200px; opacity: 0.3;"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container my-5">
+    <div class="row">
+        <div class="col-lg-8 mx-auto text-center">
+            <h2 class="mb-4">Key Features</h2>
+            <p class="lead text-muted mb-5">Everything you need to create, manage, and validate digital certificates</p>
+        </div>
+    </div>
+    
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center p-4">
+                    <div class="mb-3">
+                        <i class="fas fa-upload text-primary" style="font-size: 3rem;"></i>
+                    </div>
+                    <h5 class="card-title">CSV Upload</h5>
+                    <p class="card-text">Upload participant lists via CSV files with automatic validation and processing.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center p-4">
+                    <div class="mb-3">
+                        <i class="fas fa-file-pdf text-primary" style="font-size: 3rem;"></i>
+                    </div>
+                    <h5 class="card-title">PDF Generation</h5>
+                    <p class="card-text">Automatically generate professional PDF certificates with custom templates.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center p-4">
+                    <div class="mb-3">
+                        <i class="fas fa-qrcode text-primary" style="font-size: 3rem;"></i>
+                    </div>
+                    <h5 class="card-title">QR Code Verification</h5>
+                    <p class="card-text">Each certificate includes a unique QR code for instant verification.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center p-4">
+                    <div class="mb-3">
+                        <i class="fas fa-envelope text-primary" style="font-size: 3rem;"></i>
+                    </div>
+                    <h5 class="card-title">Email Delivery</h5>
+                    <p class="card-text">Automatically send certificates to participants via email with PDF attachments.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center p-4">
+                    <div class="mb-3">
+                        <i class="fas fa-shield-alt text-primary" style="font-size: 3rem;"></i>
+                    </div>
+                    <h5 class="card-title">Public Verification</h5>
+                    <p class="card-text">Public verification portal to validate certificate authenticity instantly.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-body text-center p-4">
+                    <div class="mb-3">
+                        <i class="fas fa-users text-primary" style="font-size: 3rem;"></i>
+                    </div>
+                    <h5 class="card-title">Admin Dashboard</h5>
+                    <p class="card-text">Comprehensive admin panel to manage events, participants, and certificates.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="bg-light py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h3>Verify a Certificate</h3>
+                <p class="text-muted">Enter a certificate ID or scan the QR code to verify its authenticity.</p>
+                <a href="{{ url_for('verify_certificate') }}" class="btn btn-primary">
+                    <i class="fas fa-search"></i> Verify Certificate
+                </a>
+            </div>
+            <div class="col-lg-6 text-center">
+                <i class="fas fa-search-plus text-muted" style="font-size: 100px; opacity: 0.3;"></i>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,155 @@
+{% extends "base.html" %}
+
+{% block title %}Certificate Details - CertifyHub{% endblock %}
+
+{% block content %}
+<div class="container my-4">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <!-- Certificate Header -->
+            <div class="card mb-4">
+                <div class="card-header bg-success text-white text-center">
+                    <h4><i class="fas fa-certificate"></i> Valid Certificate</h4>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <h2 class="text-primary mb-3">{{ certificate.participant.name }}</h2>
+                            <p class="lead">has successfully participated in</p>
+                            <h3 class="text-secondary mb-3">{{ certificate.event.name }}</h3>
+                            <p class="text-muted">Event Date: {{ certificate.event.event_date.strftime('%B %d, %Y') }}</p>
+                        </div>
+                        <div class="col-md-4 text-center">
+                            <div class="mb-3">
+                                <i class="fas fa-award text-warning" style="font-size: 5rem;"></i>
+                            </div>
+                            <div class="btn-group" role="group">
+                                <a href="{{ url_for('download_certificate', certificate_id=certificate.certificate_id) }}" 
+                                   class="btn btn-primary">
+                                    <i class="fas fa-download"></i> Download PDF
+                                </a>
+                                <a href="{{ url_for('verify_certificate') }}" class="btn btn-outline-secondary">
+                                    <i class="fas fa-search"></i> Verify Another
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Certificate Details -->
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <h6><i class="fas fa-info-circle"></i> Certificate Information</h6>
+                        </div>
+                        <div class="card-body">
+                            <dl class="row">
+                                <dt class="col-sm-5">Certificate ID:</dt>
+                                <dd class="col-sm-7"><code>{{ certificate.certificate_id }}</code></dd>
+                                
+                                <dt class="col-sm-5">Participant:</dt>
+                                <dd class="col-sm-7">{{ certificate.participant.name }}</dd>
+                                
+                                <dt class="col-sm-5">Email:</dt>
+                                <dd class="col-sm-7">{{ certificate.participant.email }}</dd>
+                                
+                                <dt class="col-sm-5">Event:</dt>
+                                <dd class="col-sm-7">{{ certificate.event.name }}</dd>
+                                
+                                <dt class="col-sm-5">Event Date:</dt>
+                                <dd class="col-sm-7">{{ certificate.event.event_date.strftime('%B %d, %Y') }}</dd>
+                                
+                                <dt class="col-sm-5">Issued:</dt>
+                                <dd class="col-sm-7">{{ certificate.issued_at.strftime('%B %d, %Y at %I:%M %p') }}</dd>
+                            </dl>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <h6><i class="fas fa-shield-check"></i> Verification Status</h6>
+                        </div>
+                        <div class="card-body text-center">
+                            <div class="mb-3">
+                                <i class="fas fa-check-circle text-success" style="font-size: 3rem;"></i>
+                            </div>
+                            <h5 class="text-success">Verified Authentic</h5>
+                            <p class="text-muted">This certificate has been verified as authentic and was issued by CertifyHub.</p>
+                            
+                            {% if certificate.event.description %}
+                            <hr>
+                            <h6>Event Description:</h6>
+                            <p class="small text-muted">{{ certificate.event.description }}</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- QR Code and Sharing -->
+            <div class="row mt-4">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h6><i class="fas fa-share-alt"></i> Share & Verify</h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="row align-items-center">
+                                <div class="col-md-8">
+                                    <h6>Verification URL:</h6>
+                                    <div class="input-group mb-3">
+                                        <input type="text" class="form-control" 
+                                               value="{{ request.url }}" 
+                                               id="verificationUrl" readonly>
+                                        <button class="btn btn-outline-secondary" type="button" 
+                                                onclick="copyToClipboard('verificationUrl')">
+                                            <i class="fas fa-copy"></i> Copy
+                                        </button>
+                                    </div>
+                                    <p class="small text-muted">
+                                        Share this URL to allow others to verify this certificate's authenticity.
+                                    </p>
+                                </div>
+                                <div class="col-md-4 text-center">
+                                    <p class="small text-muted mb-2">QR Code for Verification</p>
+                                    <div class="bg-light p-3 rounded d-inline-block">
+                                        <i class="fas fa-qrcode" style="font-size: 4rem; color: #666;"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function copyToClipboard(elementId) {
+    var copyText = document.getElementById(elementId);
+    copyText.select();
+    copyText.setSelectionRange(0, 99999);
+    navigator.clipboard.writeText(copyText.value);
+    
+    // Show feedback
+    var button = event.target.closest('button');
+    var originalText = button.innerHTML;
+    button.innerHTML = '<i class="fas fa-check"></i> Copied!';
+    button.classList.remove('btn-outline-secondary');
+    button.classList.add('btn-success');
+    
+    setTimeout(function() {
+        button.innerHTML = originalText;
+        button.classList.remove('btn-success');
+        button.classList.add('btn-outline-secondary');
+    }, 2000);
+}
+</script>
+{% endblock %}

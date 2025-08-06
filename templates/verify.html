@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block title %}Verify Certificate - CertifyHub{% endblock %}
+
+{% block content %}
+<div class="container my-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header text-center">
+                    <h4><i class="fas fa-shield-alt"></i> Certificate Verification</h4>
+                </div>
+                <div class="card-body">
+                    <div class="text-center mb-4">
+                        <p class="lead">Enter a certificate ID to verify its authenticity</p>
+                    </div>
+                    
+                    <form method="POST">
+                        {{ form.hidden_tag() }}
+                        
+                        <div class="mb-3">
+                            {{ form.certificate_id.label(class="form-label") }}
+                            <div class="input-group">
+                                {{ form.certificate_id(class="form-control form-control-lg", placeholder="Enter certificate ID") }}
+                                <button class="btn btn-primary" type="submit">
+                                    <i class="fas fa-search"></i> Verify
+                                </button>
+                            </div>
+                            {% if form.certificate_id.errors %}
+                                <div class="text-danger small">
+                                    {% for error in form.certificate_id.errors %}
+                                        <div>{{ error }}</div>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </form>
+                    
+                    <div class="text-center">
+                        <small class="text-muted">
+                            <i class="fas fa-qrcode"></i> You can also scan the QR code on the certificate
+                        </small>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Verification Result -->
+            {% if certificate %}
+            <div class="card mt-4">
+                <div class="card-header bg-success text-white text-center">
+                    <h5><i class="fas fa-check-circle"></i> Certificate Verified Successfully</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <dl class="row">
+                                <dt class="col-sm-4">Participant:</dt>
+                                <dd class="col-sm-8"><strong>{{ certificate.participant.name }}</strong></dd>
+                                
+                                <dt class="col-sm-4">Event:</dt>
+                                <dd class="col-sm-8">{{ certificate.event.name }}</dd>
+                                
+                                <dt class="col-sm-4">Event Date:</dt>
+                                <dd class="col-sm-8">{{ certificate.event.event_date.strftime('%B %d, %Y') }}</dd>
+                                
+                                <dt class="col-sm-4">Certificate ID:</dt>
+                                <dd class="col-sm-8"><code>{{ certificate.certificate_id }}</code></dd>
+                                
+                                <dt class="col-sm-4">Issued Date:</dt>
+                                <dd class="col-sm-8">{{ certificate.issued_at.strftime('%B %d, %Y at %I:%M %p') }}</dd>
+                            </dl>
+                        </div>
+                        <div class="col-md-4 text-center">
+                            <div class="mb-3">
+                                <i class="fas fa-certificate text-success" style="font-size: 4rem;"></i>
+                            </div>
+                            <a href="{{ url_for('download_certificate', certificate_id=certificate.certificate_id) }}" 
+                               class="btn btn-primary">
+                                <i class="fas fa-download"></i> Download Certificate
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+            
+            <!-- How to Verify -->
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h6><i class="fas fa-question-circle"></i> How to Verify a Certificate</h6>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6><i class="fas fa-keyboard"></i> Manual Entry</h6>
+                            <p class="small">Enter the certificate ID found on the certificate document in the verification form above.</p>
+                        </div>
+                        <div class="col-md-6">
+                            <h6><i class="fas fa-qrcode"></i> QR Code Scan</h6>
+                            <p class="small">Use your phone's camera or QR code scanner to scan the QR code on the certificate.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
